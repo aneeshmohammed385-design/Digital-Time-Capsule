@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090C19">
+<meta name="description" content="A little of today. A gift for tomorrow. Save letters, photos, and memories for your future self.">
+<title>Digital Time Capsule</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#">DIGITAL TIME CAPSULE</a>
+  <span class="nav-note">A space for your future self</span>
+</header>
+<main>
+<section class="hero">
+  <p class="eyebrow">A LITTLE OF TODAY. A GIFT FOR TOMORROW.</p>
+  <h1>Your Memories,<br><span>Your Future.</span></h1>
+  <p class="hero-description">Seal a letter, a photograph, a piece of who you are today. Open it when the time is right. Some things are worth waiting for.</p>
+  <a class="hero-cta" href="#workspace">Create Your Capsule</a>
+  <p class="hero-footnote">Made for memories. No account needed.</p>
+</section>
+<div class="workspace" id="workspace">
+<div class="container">
+  <div class="section-rule"><span>01 / PRESERVE THE PRESENT</span><div></div></div>
+  <div class="creation-layout">
+    <section class="panel editor" aria-labelledby="editor-heading">
+      <div class="editor-title"><h2 id="editor-heading">Create a time capsule</h2><span class="new-badge">NEW MEMORY</span></div>
+      <p class="editor-description">What would you like your future self to remember?</p>
+      <form id="capsule-form">
+        <label class="field">Capsule title<input id="capsule-title" required maxlength="80" placeholder="Give this moment a name..." autocomplete="off"></label>
+        <label class="field letter-field">A letter to the future<textarea id="capsule-letter" required maxlength="10000" placeholder="Dear future me, right now I’m feeling..."></textarea></label>
+        <div class="letter-help"><span>Let your thoughts become a keepsake.</span><span id="letter-count">0 / 10,000</span></div>
+        <div class="photo-label">Add photographs <span>(optional)</span></div>
+        <label class="drop-area" id="drop-area">
+          <span>Drop a memory here, or <strong>browse files</strong></span>
+          <small>JPG, PNG or WEBP · Up to 4 photos · 1.5 MB each</small>
+          <input class="visually-hidden" id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        </label>
+        <div class="photo-previews" id="photo-previews"></div>
+        <label class="field date-field">When should it open?<input type="date" id="opening-date" required></label>
+        <button class="seal-button" id="seal-button" type="submit">Seal My Capsule</button>
+        <p class="storage-note">Stored on this device. Date locks are not encryption.</p>
+        <p class="message" id="form-message" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+    <aside class="sidebar">
+      <section class="panel countdown-panel" aria-labelledby="countdown-heading">
+        <div class="small-gold">THE FUTURE IS GETTING CLOSER</div>
+        <div class="capsule-orbit" aria-hidden="true"><div class="capsule-art"></div></div>
+        <h3 id="countdown-heading">Something good is waiting.</h3>
+        <p class="next-title" id="next-title">A letter to my future self</p>
+        <div class="countdown" role="timer" aria-label="Time until the next capsule opens">
+          <div><div class="count-number" id="days">00</div><div class="count-label">DAYS</div></div>
+          <div><div class="count-number" id="hours">00</div><div class="count-label">HOURS</div></div>
+          <div><div class="count-number" id="minutes">00</div><div class="count-label">MINUTES</div></div>
+          <div><div class="count-number" id="seconds">00</div><div class="count-label">SECONDS</div></div>
+        </div>
+        <p class="countdown-note">A moment preserved. A feeling rediscovered.</p>
+      </section>
+      <section class="panel quote-panel">
+        <span class="small-gold">A NOTE TO YOUR FUTURE SELF</span>
+        <p class="quote">“One day, you’ll look back and realize these were the little things that meant everything.”</p>
+        <hr>
+        <p class="quote-note">Write honestly. Save the ordinary.<br>Let time make it extraordinary.</p>
+      </section>
+    </aside>
+  </div>
+  <section class="library" aria-labelledby="library-heading">
+    <div class="library-title">
+      <div><span class="small-gold">02 / A COLLECTION OF YOU</span><h2 id="library-heading">My Capsules <span id="memory-count">3 memories</span></h2></div>
+      <span class="library-note">Your own little corner of time</span>
+    </div>
+    <div class="filters" role="group" aria-label="Filter capsules">
+      <button type="button" data-filter="all" aria-pressed="true">All capsules</button>
+      <button type="button" data-filter="locked" aria-pressed="false">Locked</button>
+      <button type="button" data-filter="unlocked" aria-pressed="false">Unlocked</button>
+    </div>
+    <p class="message" id="library-message" role="status" aria-live="polite" hidden></p>
+    <div class="capsule-grid" id="capsule-grid"></div>
+    <p class="sample-note">Sample capsules are included to show you around. Your own capsules stay in this browser.</p>
+  </section>
+</div>
+</div>
+</main>
+<footer class="site-footer"><span>DIGITAL TIME CAPSULE</span><span>For who you are. For who you’ll become.</span></footer>
+<noscript><p class="noscript">Please enable JavaScript to create and open capsules.</p></noscript>
+</body>
+</html>
